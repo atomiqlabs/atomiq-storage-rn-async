@@ -21,12 +21,11 @@
   "author": "adambor",
   "license": "ISC",
   "dependencies": {
-    "@atomiqlabs/storage-memory-indexed-kv": "^1.0.1",
+    "@atomiqlabs/storage-memory-indexed-kv": "github:atomiqlabs/atomiq-storage-memory-indexed-kv",
     "@react-native-async-storage/async-storage": "^2.2.0"
   },
   "peerDependencies": {
-    "@atomiqlabs/base": ">=11.0.0 <13.0.0",
-    "@atomiqlabs/sdk-lib": ">=15.0.16 <17.0.0"
+    "@atomiqlabs/base": ">=11.0.0 <13.0.0"
   },
   "devDependencies": {
     "@types/node": "22.9.3",
