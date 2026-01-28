@@ -6,7 +6,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
  * Provides a key-value storage backend using React Native's AsyncStorage.
  */
 export class AsyncStorageKeyValue implements IKeyValueStorage<true> {
-    async: true;
+    async: true = true;
 
     /** Key prefix used to namespace storage entries */
     prefix: string;
@@ -34,7 +34,7 @@ export class AsyncStorageKeyValue implements IKeyValueStorage<true> {
     }
 
     /** @inheritDoc */
-    get(key: string): Promise<string> {
+    get(key: string): Promise<string | null> {
         return AsyncStorage.getItem(this.prefix+key);
     }
 
@@ -42,7 +42,7 @@ export class AsyncStorageKeyValue implements IKeyValueStorage<true> {
     async getAll(keys: string[]): Promise<(string | null)[]> {
         const storageKeys = keys.map(key => this.prefix+key);
         const result = new Map(await AsyncStorage.multiGet(storageKeys));
-        return storageKeys.map(key => result.get(key));
+        return storageKeys.map(key => result.get(key) ?? null);
     }
 
     /** @inheritDoc */

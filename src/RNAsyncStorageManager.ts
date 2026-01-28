@@ -40,6 +40,7 @@ export class RNAsyncStorageManager<T extends StorageObject> implements IStorageM
         this.data = {};
         const allData: T[] = [];
         values.forEach(([key, valueStr]) => {
+            if(valueStr==null) return;
             const value = JSON.parse(valueStr);
             const obj = new type(value);
             this.data[key.substring(prefixLength)] = obj;

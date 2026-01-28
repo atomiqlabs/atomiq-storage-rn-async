@@ -12,6 +12,7 @@ class AsyncStorageKeyValue {
      * @param prefix - Prefix added to all keys to avoid collisions with other data
      */
     constructor(prefix) {
+        this.async = true;
         this.prefix = prefix;
     }
     /** @inheritDoc */
@@ -34,7 +35,7 @@ class AsyncStorageKeyValue {
     async getAll(keys) {
         const storageKeys = keys.map(key => this.prefix + key);
         const result = new Map(await async_storage_1.default.multiGet(storageKeys));
-        return storageKeys.map(key => result.get(key));
+        return storageKeys.map(key => result.get(key) ?? null);
     }
     /** @inheritDoc */
     remove(key) {

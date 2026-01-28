@@ -32,6 +32,8 @@ class RNAsyncStorageManager {
         this.data = {};
         const allData = [];
         values.forEach(([key, valueStr]) => {
+            if (valueStr == null)
+                return;
             const value = JSON.parse(valueStr);
             const obj = new type(value);
             this.data[key.substring(prefixLength)] = obj;

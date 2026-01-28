@@ -17,7 +17,7 @@ export declare class AsyncStorageKeyValue implements IKeyValueStorage<true> {
     /** @inheritDoc */
     getKeys(): Promise<string[]>;
     /** @inheritDoc */
-    get(key: string): Promise<string>;
+    get(key: string): Promise<string | null>;
     /** @inheritDoc */
     getAll(keys: string[]): Promise<(string | null)[]>;
     /** @inheritDoc */
