@@ -5,7 +5,7 @@ import { IStorageManager, StorageObject } from "@atomiqlabs/base";
  *
  * @typeParam T - Type of StorageObject to manage
  */
-export declare class RNAsyncStorageManager<T extends StorageObject> implements IStorageManager<T> {
+export declare class RNAsyncStorageManager<T extends StorageObject = StorageObject> implements IStorageManager<T> {
     /** Key prefix used to namespace storage entries */
     readonly prefix: string;
     /**
